@@ -1,0 +1,15 @@
+__pycache__/
+*.blend1
+*.log
+/capture/
+/encode/
+/recording/
+/renders/
+/toolkit/
+/refs_arch/
+/refs_map/
+/refs_geo/*
+!/refs_geo/geo.json
+!/refs_geo/README.md
+/*.jpg
+/*.png
