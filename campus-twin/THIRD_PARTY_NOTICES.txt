@@ -1,0 +1,130 @@
+浙大宁波理工学院校园数字孪生
+第三方软件许可、地图署名与模型参考资料
+Third-party notices and data credits
+
+一、校园模型与渲染图
+--------------------
+
+本项目使用工作区提供的 Blender 模型「交付/浙大宁波理工学院.blend」。
+tools/export.py 从该模型导出网页使用的几何与颜色数据 campus.bin.gz，
+将原模型的鸟瞰渲染图 renders/1.png 和总平面渲染图 renders/7.png
+转换成 view1.webp 和 view7.webp。
+
+原模型根据校园平面、建筑照片和航片近似复原室外建筑与景观。
+建筑立面、楼层、场地细节和更新工程含估算，不能用于测量或施工。
+演示模式下，运行读数与告警均由程序模拟生成。
+
+二、地理数据
+------------
+
+地图数据 © OpenStreetMap contributors
+Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+矢量瓦片由 OpenFreeMap 提供，使用 OpenMapTiles 图层规范。
+https://openfreemap.org/
+https://openmaptiles.org/
+https://tiles.openfreemap.org/planet/20261214_190122_pt/14/{x}/{y}.pbf
+
+原建模工作区的 refs_geo/geo.json 从上述瓦片提取校园附近的地理数据，
+沿用 ODbL 1.0。提取时以东经 121.57036°、北纬 29.81761° 为参考中心，
+转换成以米为单位的平面坐标。建模脚本将坐标旋转到与校内道路一致的方向。
+
+三、原模型记录的平面与影像参考
+------------------------------
+
+资料出处见原建模工作区的 source/finish.py 和 refs_geo/README.md。
+
+浙大宁波理工学院校方平面图、建筑、图书馆及校园建设资料
+https://zsw.nbt.edu.cn/info/1029/3541.htm
+https://zsw.nbt.edu.cn/info/1029/3348.htm
+https://www.nbt.edu.cn/xysh/nlsj/lgjz.htm
+https://lib.nbt.edu.cn/shownew/showdetail.php?id=2312
+https://www.nbt.edu.cn/info/1025/105792.htm
+https://www.nit.zju.edu.cn/info/1024/106912.htm
+
+校方餐厅资料
+https://zsw.nbt.edu.cn/info/1016/2229.htm
+https://www.nbt.edu.cn/info/1025/21636.htm
+
+体育馆外观与场地参考
+https://college.k618.cn/gxzt/zjdxnblgxy/xyfg/202103/t20210316_18142826.html
+https://qxxy.nbt.edu.cn/info/1076/5652.htm
+
+浙江省住建厅《带定位槽预制楼梯安装施工工法》第 15、16 页
+https://jst.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=9516780ed320435986eaa443ef67c546.pdf#page=15
+
+Esri World Imagery / Maxar 等影像提供者的影像仅用于辨识场地与建筑。
+
+四、网页运行时第三方软件许可
+----------------------------
+
+three 0.180.0
+https://github.com/mrdoob/three.js
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+lucide 0.544.0
+https://github.com/lucide-icons/lucide
+
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

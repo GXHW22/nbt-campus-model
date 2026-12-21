@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>浙大宁波理工学院 · 校园数字孪生</title>
+  <meta name="theme-color" content="#f8fbfc">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <button class="brand" data-action="overview" aria-label="返回校园总览">
+    <svg viewBox="0 0 48 48" class="logo" fill="none" aria-hidden="true">
+      <path d="M24 1 45 12.5 24 24 3 12.5Z" fill="#11b99c"/>
+      <path d="M24 1v23L3 12.5Z" fill="#16c8aa"/>
+      <path d="M3 16.5 12 21.5V31L24 37.5V47L3 35.5Z" fill="#0ca88e"/>
+      <path d="M45 16.5 36 21.5V31L24 37.5V47L45 35.5Z" fill="#007f75"/>
+      <path d="M15.5 23.5 24 28 32.5 23.5V29L24 33.5 15.5 29Z" fill="#1ac4a7"/>
+      <path d="M15 12.5 24 7.5 33 12.5 24 17.5Z" fill="white"/>
+    </svg>
+    <span><b>校园数字孪生</b><small>浙大宁波理工学院</small></span>
+  </button>
+  <nav aria-label="主导航" id="nav"></nav>
+  <div class="status">
+    <button id="dataStatus" data-action="about" class="status-chip" title="查看数据来源"></button>
+    <div class="clock"><b id="time"></b><small id="date"></small></div>
+    <button class="plain" id="fullscreen" data-action="fullscreen" title="全屏显示" aria-label="全屏显示"></button>
+  </div>
+</header>
+<main>
+  <section id="map" aria-label="校园三维地图">
+    <div class="grid"></div>
+    <svg id="shadow" width="100%" height="100%" aria-hidden="true"><polygon id="foot"/></svg>
+    <img id="backup" alt="" draggable="false">
+    <canvas id="terrain"></canvas>
+    <div id="markers"></div>
+    <div id="loading"><i></i><span>正在加载校园模型</span></div>
+  </section>
+  <div id="left">
+    <div id="searchWrap">
+      <div id="searchBox" class="paper">
+        <span data-icon="Search"></span>
+        <input id="query" type="search" placeholder="搜索建筑、场馆或区域" autocomplete="off" aria-label="搜索校园地点" aria-controls="results">
+        <button id="searchKey" data-action="search" aria-label="搜索地点"><kbd>Ctrl K</kbd></button>
+      </div>
+      <div id="results" class="paper" hidden></div>
+    </div>
+    <aside id="panel" aria-label="校园运行信息"></aside>
+    <button id="showPanel" class="paper" data-action="expand" aria-label="展开运行信息" title="展开运行信息"><span data-icon="PanelLeftOpen"></span></button>
+  </div>
+  <div id="tools">
+    <div class="switch paper" aria-label="场景视角">
+      <button data-action="3d" class="active">3D</button><button data-action="2d">2D</button>
+    </div>
+    <button id="layersBtn" class="paper tool" data-action="layers" aria-expanded="false"><span data-icon="Layers"></span><span>图层</span><span data-icon="ChevronDown"></span></button>
+    <button id="lightBtn" class="paper tool" data-action="light" title="切换夜景" aria-label="切换夜景"></button>
+    <div id="layers" class="paper" hidden></div>
+  </div>
+  <div id="right">
+    <button id="compass" class="paper" data-action="north" title="朝向正北" aria-label="朝向正北">
+      <svg viewBox="0 0 56 56" id="needle">
+        <text x="28" y="10.4" text-anchor="middle" font-size="10.8" fill="#435063" font-weight="700">N</text>
+        <path d="M28 14 35 29 28 27 21 29Z" fill="#f06558"/><path d="M28 14V27L21 29Z" fill="#d94443"/>
+        <path d="M28 44 35 29 28 27 21 29Z" fill="#536577"/><path d="M28 44V27L21 29Z" fill="#8495a5"/>
+      </svg>
+    </button>
+    <div class="zoom paper">
+      <button data-action="plus" aria-label="放大" title="放大"><span data-icon="Plus"></span></button>
+      <button data-action="minus" aria-label="缩小" title="缩小"><span data-icon="Minus"></span></button>
+    </div>
+    <button class="paper tool" data-action="home" aria-label="重置视角" title="重置视角"><span data-icon="Scan"></span></button>
+    <button class="paper tool" data-action="about" aria-label="操作说明与数据来源" title="操作说明与数据来源"><span data-icon="CircleHelp"></span></button>
+  </div>
+  <div id="bottom">
+    <div id="tourStatus" class="paper" hidden></div>
+    <div id="dock" class="paper" aria-label="校园视角"></div>
+  </div>
+  <div id="credits"><span id="mapMode"></span><span id="ruler"></span><a target="_blank" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a></div>
+  <div id="toast" hidden role="status"></div>
+</main>
+<dialog id="modal"></dialog>
+<script src="./app.js"></script>
+</body>
+</html>

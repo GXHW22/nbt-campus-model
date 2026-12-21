@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gz binary
+*.webp binary
+*.png binary
+dist/** linguist-generated=true -whitespace
+/校园数字孪生.html linguist-generated=true -whitespace
